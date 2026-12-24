@@ -12,7 +12,7 @@ function save(tell) { try { localStorage.setItem('golazo', JSON.stringify(S)); }
   if (tell && N) N.save(JSON.stringify({ alerts: S.alerts, spoiler: S.spoiler, main: S.main.id, teams: Object.keys(S.teams), leagues: Object.keys(S.leagues).map(s => (LGS[s] || {}).id).filter(Boolean), team: S.team, league: S.league })); }
 
 // ---- Small pieces
-const I = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>', gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>', back: '<path d="M20 12H5M11 5l-7 7 7 7"/>', star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>', eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>', noeye: '<path d="M4 4l16 16M9.5 5.8A11 11 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3 3.7M6 7.5A17 17 0 0 0 2 12s3.6 6.5 10 6.5a10 10 0 0 0 4-.8"/>', x: '<path d="M5 5l14 14M19 5 5 19"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', matches: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14M2.5 9.5H6v5H2.5M21.5 9.5H18v5h3.5"/>', team: '<path d="M4 18.5h16M4 18.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 10.5"/>', tables: '<path d="M4 6h16M4 12h16M4 18h16M9 6v12"/>', news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/>', ball: '<circle cx="12" cy="12" r="9"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5zM12 7.5V3M16.3 10.6l4.2-1.5M14.7 15.6l2.6 3.7M9.3 15.6l-2.6 3.7M7.7 10.6 3.5 9.1"/>', cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', down: '<path d="m6 9 6 6 6-6"/>', up: '<path d="m6 15 6-6 6 6"/>' };
+const I = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>', gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>', back: '<path d="M20 12H5M11 5l-7 7 7 7"/>', star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>', eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>', noeye: '<path d="M4 4l16 16M9.5 5.8A11 11 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3 3.7M6 7.5A17 17 0 0 0 2 12s3.6 6.5 10 6.5a10 10 0 0 0 4-.8"/>', x: '<path d="M5 5l14 14M19 5 5 19"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', matches: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14M2.5 9.5H6v5H2.5M21.5 9.5H18v5h3.5"/>', team: '<path d="M4 18.5h16M4 18.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 10.5"/>', tables: '<path d="M4 6h16M4 12h16M4 18h16M9 6v12"/>', news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/>', ball: '<circle cx="12" cy="12" r="9"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5zM12 7.5V3M16.3 10.6l4.2-1.5M14.7 15.6l2.6 3.7M9.3 15.6l-2.6 3.7M7.7 10.6 3.5 9.1"/>', down: '<path d="m6 9 6 6 6-6"/>', up: '<path d="m6 15 6-6 6 6"/>' };
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const btn = (act, inner, cls, label, more) => `<button data-a="${act}" class="${cls || ''}"${label ? ` aria-label="${esc(label)}"` : ''} ${more || ''}>${inner}</button>`;
 const dk = h => { const n = parseInt(h, 16) || 0; return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; };
@@ -62,7 +62,7 @@ function route() {
     const back = trail.length > 1 && trail[trail.length - 2] === key, k = kept.get(key), ok = k && Date.now() - k.at < 10 * 60e3 && !k.V.err; if (back) trail.pop(); else trail.push(key);
     V = ok ? k.V : {}; here = key; route.y = ok && back ? k.y : 0; route.warm = !!ok;
   }
-  closeSheet(); endReplay(); const root = ['matches', 'team', 'tables', 'news'].includes(R.p) && !(R.p === 'team' && R.id && R.id !== S.main.id);
+  closeSheet(); const root = ['matches', 'team', 'tables', 'news'].includes(R.p) && !(R.p === 'team' && R.id && R.id !== S.main.id);
   $('#tabs').classList.toggle('sub', !root); nav();
   const P = PAGE[R.p] || PAGE.matches; if (!same) { view.classList.remove('scr'); if (route.warm && P.can()) { draw(); view.scrollTop = route.y; onScroll(); } else view.scrollTop = 0; }
   load(!same && !(route.warm && P.can()));
@@ -109,7 +109,7 @@ function draw() { const P = PAGE[R.p] || PAGE.matches, y = view.scrollTop, sx = 
   const seg = view.querySelector('.seg .on'); if (seg) { const q = seg.parentNode, l = seg.offsetLeft - q.offsetLeft; if (l < q.scrollLeft + 20 || l + seg.offsetWidth > q.scrollLeft + q.clientWidth - 20) q.scrollLeft = l - (q.clientWidth - seg.offsetWidth) / 2; }
   centre(!had);
   if (f && $('#' + f)) { const i = $('#' + f); i.focus(); if (i.setSelectionRange && i.type !== 'date') i.setSelectionRange(i.value.length, i.value.length); } }
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!endReplay.on) load(false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else load(false); });
 setInterval(() => document.querySelectorAll('.fresh').forEach(f => f.textContent = freshText(+f.dataset.at, f.dataset.stale)), 5000);
 const topbar = (title, right) => `<header class="top"><div class="bar"><h1>${title}</h1>${right || ''}</div>`;
 
@@ -237,8 +237,8 @@ function momentum(m) {
 function timeline(m) {
   const subs = m.timeline.filter(t => t.kind === 'sub').length, last = n => n.split(' ').slice(-1)[0];
   return m.timeline.filter(t => V.subs || t.kind !== 'sub').map(t => { if (t.kind === 'ht') return '<div class="ht">Half time</div>'; const g = t.kind === 'goal', body = g ? `<b>${esc(t.who)}</b><small>${t.own ? 'Own goal' : t.pen ? 'Penalty' : t.other ? 'Assist: ' + esc(t.other) : 'Goal'}</small>` : t.kind === 'sub' ? `<span class="up">${esc(t.who)}</span><small>for ${esc(last(t.other))}</small>` : t.kind === 'penmiss' ? `${esc(t.who)}<small>Penalty missed</small>` : esc(t.who);
-    const mark = g ? ic('ball') : t.kind === 'sub' || t.kind === 'penmiss' ? '' : `<i class="rc${t.kind === 'yellow' ? ' yc' : ''}"></i>`, s = g && !t.own ? m.shots.findIndex(q => q.goal && q.x != null && q.who === t.who && q.min === t.min) : -1, rp = s >= 0 ? btn('replay', ic('cube') + '3D replay', 'pill rp', '', `data-i="${s}"`) : '', me = `<span class="bd">${body}</span>${mark}`;
-    return `<div class="ev${g ? ' goal' : ''}"><span class="l">${t.side === 'h' ? me : rp}</span><span class="m">${esc(t.min)}${g ? `<b>${esc(t.score)}</b>` : ''}</span><span class="r">${t.side === 'a' ? me : rp}</span></div>`; }).join('') + (subs ? btn('subs', V.subs ? 'Hide substitutions' : `Show ${subs} substitution${subs === 1 ? '' : 's'}`, 'li b more') : '');
+    const mark = g ? ic('ball') : t.kind === 'sub' || t.kind === 'penmiss' ? '' : `<i class="rc${t.kind === 'yellow' ? ' yc' : ''}"></i>`, me = `<span class="bd">${body}</span>${mark}`;
+    return `<div class="ev${g ? ' goal' : ''}"><span class="l">${t.side === 'h' ? me : ''}</span><span class="m">${esc(t.min)}${g ? `<b>${esc(t.score)}</b>` : ''}</span><span class="r">${t.side === 'a' ? me : ''}</span></div>`; }).join('') + (subs ? btn('subs', V.subs ? 'Hide substitutions' : `Show ${subs} substitution${subs === 1 ? '' : 's'}`, 'li b more') : '');
 }
 // One comparison bar. The better side's number is highlighted.
 function bar2(n, a, b, f, m, low) { f = f || (v => v); const [ch, ca] = kits(m), t = a + b, win = a === b ? '' : (a > b) !== !!low ? 'h' : 'a', p = c => ` style="background:${c};color:${dk(c.slice(1)) ? '#07150d' : '#fff'}"`; return `<div class="stat"><b><em${win === 'h' ? p(ch) : ''}>${f(a)}</em></b><span>${n}</span><b><em${win === 'a' ? p(ca) : ''}>${f(b)}</em></b>${f === ord ? '' : `<i><u style="width:${t ? 100 * a / t : 50}%;background:${ch}"></u><u style="flex:1;background:${ca}"></u></i>`}</div>`; }
@@ -362,14 +362,6 @@ PAGE.settings = {
     return h + '</main>'; }
 };
 
-// ---- 3D replay, loaded only when asked for
-let RP = null; function endReplay() { if (!endReplay.on) return false; endReplay.on = false; if (RP) RP.stop(); RP = null; const r = $('#replay'); if (r) r.remove(); return true; }
-async function replay(i) {
-  const m = V.m, s = m.shots[i]; if (!s) return; const d = document.createElement('div'); d.id = 'replay'; d.innerHTML = `<div class="bar"><h2>${esc(s.who)}, ${esc(s.min)}</h2>${btn('rend', ic('x'), 'ic', 'Close')}</div><canvas></canvas><footer>${btn('ragain', 'Play again', 'btn go')}<p class="sm mute">Drawn from the real shot and finish position. The players' runs are made up.</p></footer>`; document.body.append(d); endReplay.on = true;
-  try { if (!window.GoalReplay) await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'replay.js'; x.onload = ok; x.onerror = no; document.head.append(x); }); if (!endReplay.on) return; const [ch, ca] = kits(m); RP = GoalReplay.play(d.querySelector('canvas'), s, s.side === 'h' ? [ch, ca] : [ca, ch]); }
-  catch (e) { console.error(e); endReplay(); toast('This device could not show the 3D replay'); }
-}
-
 // ---- Taps
 const ACT = {
   tab: d => { go(d.p); }, go: d => go(d.p), back: () => history.length > 1 ? history.back() : go('matches'), retry: () => load(true), match: d => go('match', d.id), team: d => d.id && +d.id > 0 && go('team', d.id), league: d => LGS[d.id] && go('league', d.id),
@@ -381,8 +373,7 @@ const ACT = {
   mtab: d => { const max = (view.querySelector('.mh') || {}).offsetHeight || 0; if (view.scrollTop > max) view.scrollTop = max; R.tab = d.t; if (d.t !== 'h2h' || V.h2h) draw(); go('match', R.id, d.t, true); }, ltab: d => { go('league', R.id, d.t, true); }, half: d => { V.half = +d.h; draw(); }, com: d => { V.all = !!d.v; draw(); }, reveal: () => { shown.add(R.id); draw(); }, spoil: () => { S.spoiler = !S.spoiler; save(true); toast('No-spoiler mode ' + (S.spoiler ? 'on' : 'off')); draw(); },
   player: d => player(d.id), close: () => closeSheet(), mine: d => { const m = V.m, e = S.diary[m.id] = S.diary[m.id] || { r: {}, n: {} }; e.date = m.date; e.t = names(m); const app = (V.R[d.id] || {}).r || 6.5, cur = e.r[d.id]; e.r[d.id] = L.clamp(cur == null ? Math.round(app * 2) / 2 : cur + +d.v, 1, 10); const p = [...m.teams.h.players, ...m.teams.a.players].find(x => x.id === d.id); e.n[d.id] = p ? p.name : ''; save(); player(d.id); },
   map: (d, e, el) => { const b = el.getBoundingClientRect(), x = (e.clientX - b.left) * 360 / b.width, y = (e.clientY - b.top) * 360 / b.width, near = [...el.querySelectorAll('circle[data-i]')].map(c => ({ i: c.dataset.i, d: Math.hypot(c.getAttribute('cx') - x, c.getAttribute('cy') - y) })).filter(c => c.d < 26).sort((p, q) => p.d - q.d); if (near[0]) ACT.shot({ i: near[0].i, more: near.slice(1, 5).map(c => c.i) }); },
-  shot: d => { const s = V.m.shots[+d.i]; sheet(`<div class="shd"><h2>${esc(s.who)}<small>${esc(s.min)}, ${esc(V.m[s.side].name)}</small></h2>${btn('close', ic('x'), 'ic', 'Close')}</div><p>${esc(s.text)}</p><p class="b">About a ${Math.round(s.xg * 100)}% chance of scoring from there, by our estimate.</p>${s.x != null ? btn('replay', 'See it in 3D', 'btn go', '', `data-i="${d.i}"`) : ''}${d.more && d.more.length ? `<section><h3 class="b" style="padding-bottom:6px">Close by</h3>${d.more.map(i => { const q = V.m.shots[i]; return btn('shot', `<span class="x b">${esc(q.who)}<small>${esc(q.min)}${q.goal ? ', goal' : ''}</small></span>`, 'li', '', `data-i="${i}"`); }).join('')}</section>` : ''}`); },
-  replay: d => { closeSheet(); replay(+d.i); }, rend: () => endReplay(), ragain: () => RP && RP.again(),
+  shot: d => { const s = V.m.shots[+d.i]; sheet(`<div class="shd"><h2>${esc(s.who)}<small>${esc(s.min)}, ${esc(V.m[s.side].name)}</small></h2>${btn('close', ic('x'), 'ic', 'Close')}</div><p>${esc(s.text)}</p><p class="b">About a ${Math.round(s.xg * 100)}% chance of scoring from there, by our estimate.</p>${d.more && d.more.length ? `<section><h3 class="b" style="padding-bottom:6px">Close by</h3>${d.more.map(i => { const q = V.m.shots[i]; return btn('shot', `<span class="x b">${esc(q.who)}<small>${esc(q.min)}${q.goal ? ', goal' : ''}</small></span>`, 'li', '', `data-i="${i}"`); }).join('')}</section>` : ''}`); },
   pred: d => { const m = V.m; if (new Date(m.date) < Date.now()) return; const p = S.preds[m.id] = S.preds[m.id] || { h: 1, a: 1, date: m.date, t: names(m), app: L.appPick(m) }; p[d.s] = L.clamp(p[d.s] + +d.v, 0, 15); save(); draw(); },
   wif: d => { V.pk = V.pk || {}; if (V.pk[d.id] === d.v) delete V.pk[d.id]; else V.pk[d.id] = d.v; draw(); }, wclear: () => { V.pk = {}; draw(); }, wmore: () => { V.more = 1; draw(); },
   setmain: async d => { try { const t = (await D.team(d.id)).data; S.main = { id: t.id, name: t.name, slug: t.slug }; S.teams[t.id] = { name: t.name }; save(true); toast(t.name + ' is now your main team'); route(); } catch (e) { toast('Could not load that team'); } },
@@ -397,7 +388,7 @@ view.addEventListener('touchend', async e => { const s = tch; tch = null; if (!s
   if (s.pull > 62) { ptr.classList.add('spin'); D.fresh(); await Promise.all([load(false), new Promise(r => setTimeout(r, 500))]); ptr.className = ''; ptr.style.transform = ''; return; }
   ptr.className = ''; ptr.style.transform = ''; if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .5 || Date.now() - s.w > 700) return;
   const on = view.querySelector('.seg .on,.dates .on'), to = on && (dx < 0 ? on.nextElementSibling : on.previousElementSibling); if (to) { view.dataset.from = dx < 0 ? 'r' : 'l'; to.click(); setTimeout(() => delete view.dataset.from, 260); } }, { passive: true });
-window.onBack = () => endReplay() || closeSheet() || (R.p !== 'matches' && (history.length > 1 ? history.back() : go('matches'), true)) || false; // Android's back button
+window.onBack = () => closeSheet() || (R.p !== 'matches' && (history.length > 1 ? history.back() : go('matches'), true)) || false; // Android's back button
 window.addEventListener('hashchange', route);
 save(true); route(); setTimeout(settleOld, 4000);
 if (N && !S.setup) { S.setup = true; save(); go('settings'); }
